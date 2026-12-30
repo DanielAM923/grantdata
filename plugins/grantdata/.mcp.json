@@ -2,7 +2,7 @@
   "mcpServers": {
     "grantdata": {
       "type": "http",
-      "url": "https://mcp.grantdata.org/mcp-public"
+      "url": "https://mcp.grantdata.org/mcp-claude"
     }
   }
 }

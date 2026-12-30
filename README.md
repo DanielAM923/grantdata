@@ -8,11 +8,13 @@ GrantData is an early research tool for nonprofit, funding and research records.
 
 Name: **Grant Data**
 
-Remote MCP URL (paste the whole address into the connector field; it is not a web page):
+Remote MCP URL for Claude (paste the whole address into the connector field; it is not a web page):
 
 ```
-https://mcp.grantdata.org/mcp-public
+https://mcp.grantdata.org/mcp-claude
 ```
+
+Other clients use `https://mcp.grantdata.org/mcp-public`. Both serve the same read-only tools.
 
 Authentication: **No sign in**. No API key or cloud account is needed.
 
@@ -42,12 +44,12 @@ claude plugin install grantdata@grantdata
 Tools only:
 
 ```bash
-claude mcp add --transport http --scope user grantdata https://mcp.grantdata.org/mcp-public
+claude mcp add --transport http --scope user grantdata https://mcp.grantdata.org/mcp-claude
 ```
 
 ## ChatGPT
 
-If your account offers custom MCP connections: open **Plugins**, select the plus button and **Add custom MCP server**, enter the name and URL above, choose authentication **None**, create the plugin, then mention **@GrantData** in a new conversation. If the option is absent, account or workspace permissions may block this route; upgrading is not a verified fix. See [OpenAI's connection instructions](https://developers.openai.com/plugins/deploy/connect-chatgpt).
+If your account offers custom MCP connections: open **Plugins**, select the plus button and **Add custom MCP server**, enter the name and `https://mcp.grantdata.org/mcp-public`, choose authentication **None**, create the plugin, then mention **@GrantData** in a new conversation. If the option is absent, account or workspace permissions may block this route; upgrading is not a verified fix. See [OpenAI's connection instructions](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
 ## First prompt
 
@@ -56,6 +58,14 @@ If your account offers custom MCP connections: open **Plugins**, select the plus
 For research:
 
 > Use GrantData to find research on nonprofit service delivery. Separate directly relevant papers from adjacent work, and tell me whether the review used full text, a webpage, an abstract or metadata.
+
+For foundation investments:
+
+> Use GrantData to show what the David and Lucile Packard Foundation reported holding at year-end 2024, with the filing link and how complete the disclosure is.
+
+For program-related investments made in a year:
+
+> Use GrantData to list the program-related investments the Annie E. Casey Foundation reported making in 2024, with recipients, purposes and the filing link.
 
 ## What is in this repository
 

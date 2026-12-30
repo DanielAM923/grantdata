@@ -1,9 +1,27 @@
 ---
 name: funder-review
-description: Verify a named funder or partner's current program fit, instrument, eligibility, amount basis and approach route. Use to qualify historical funding leads, refresh stale evidence or build a source-backed account plan.
+description: Look up foundation holdings, screen private equity and venture portfolios, or review mission-related and program-related investments. Verify a named funder or partner's current program fit, instrument, eligibility, amount basis and approach route. Use to qualify historical funding leads, refresh stale evidence or build a source-backed account plan.
 ---
 
 # Funder review
+
+## Annual program-related investments made
+
+Use `get_annual_pri_activity` for PRI recipients, annual deployment, amounts and purposes. Pass `year` (period end) and optionally `foundation` (name or EIN). Search across filers with `query` such as “Impact America Fund”. Follow `next_offset` as `offset` until null. Use `view="filings"` for one record per filing or `view="entries"` for the two main lines and linked schedule rows. `minimum_usd` applies to the full annual total, even when only some lines match.
+
+Report `amount_usd` per entry. Count `annual_total_usd` only once per object ID. Use the reported schedule total when available. The qualifying distributions amount is a cross-check or fallback. Never add those fields, other subtotals, grants or year-end balances. Read `flags` before claiming itemization is complete. Cite the filing URL and source ordinal. Recipient and purpose fields are extracted from the description. Verify the text and leave uncertain names unidentified. A keyword hit can refer to a beneficiary or intermediary. Preserve missing detail, unavailable sources and explicit zeros separately. Use this tool's own coverage for annual activity. Earlier years and recent filing releases can be incomplete.
+
+## Foundation investment disclosures
+
+For a portfolio question, use the investment tools directly when available. Ask for clarification if the name resolves to multiple filers.
+
+- For one foundation, call `get_foundation_investments` with `foundation` set to a name or EIN. Set `year` for a specific period-end year. Omitting it selects the latest indexed return, even if unparsed. Read `annual_history` by filing and date. For original Part II descriptions, use `include_lines=true` and follow `next_offset` as `offset` until null.
+- For a fund or manager keyword, call `search_foundation_investments` with `year` and `query`. Without a dimension each result is a filing line. For annual balances per foundation, supply an exact, case-insensitive category or name in `query` and set `dimension` to `asset_class`, `strategy`, `mandate`, `manager` or `vehicle_name`. For example, use `{"year":2024,"query":"Venture capital","dimension":"strategy","minimum_usd":100000000}`. The threshold applies after aggregation. Follow every page before counting or summing a screen.
+- For year-wide comparisons, call `get_foundation_investment_coverage` with `year`. Report coverage status and distinguish indexed periods, annual selections and foundations with qualifying balances. A strategy screen and the coverage tool can use different classifications.
+
+Lead with the period end, year-end USD balance, disclosure level and filing link. Label missing returns, unavailable detail, unnamed allocations and explicit zeros separately. A null private total means no qualifying amount was identified. Never fill a gap with an older manager name. Keep audit evidence separate and avoid double counting overlapping classes, strategies and mandates. A mixed allocation cannot establish a venture amount. A name match alone cannot confirm an LP relationship. Report holdings separately from grants and new commitments. If another source differs, compare object IDs, serving version, eligibility and manager matching before combining results.
+
+## Grantmaking and access
 
 Read [shared evidence rules](../azimuth-research/references/evidence-rules.md). Start with the applicant, concrete case and selected funder/partner rather than an undifferentiated web prospect list. Resolve identities using `search`/`fetch`; use selected-peer observations or purpose rows only when the relevant tools are available. An incoming funding card for a foundation does not list its outgoing grants.
 
@@ -13,7 +31,7 @@ Build an account row with program/instrument; applicant/geography/activity fit; 
 
 For public bridge, DAF/donor or housing-finance research read [public routes and capital](references/public-routes-and-capital.md). Those methods add source-backed leads, not warm relationships. Prioritize an application or outreach only when route and case fit are supported; otherwise prioritize the missing checks. Include the applicant's capacity and timing before proposing a solicitation plan.
 
-For a roster, preserve unresolved entities and material blockers in a short queue. Follow [research review](../azimuth-research/references/research-review.md) for conflicts and explicitly requested enrichment. Native research supplies current checks; the MCP does not silently call another web-search provider.
+For a broad roster, follow [funding inventory and landscape depth](../peer-funding-comparison/references/funding-inventory.md). Retain every candidate with discovery provenance and research status (`unreviewed`, `checked`, `blocked`, `conflicting`, or `deferred`) separately from strategic disposition. Keep material blockers and unworked categories visible even when the narrative highlights only a few recommendations. A named-funder review stays scoped to that funder. Follow [research review](../azimuth-research/references/research-review.md) for conflicts and explicitly requested enrichment. Native research supplies current checks; the MCP does not silently call another web-search provider.
 
 ## In Claude
 

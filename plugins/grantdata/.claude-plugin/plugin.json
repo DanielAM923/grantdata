@@ -1,6 +1,6 @@
 {
   "name": "grantdata",
-  "version": "0.5.2",
+  "version": "0.5.7",
   "description": "GrantData alpha: read-only nonprofit, funding and research collections over remote MCP, with nine research guides. Early research tool; check linked evidence.",
   "author": {
     "name": "Azimuth Analysis"

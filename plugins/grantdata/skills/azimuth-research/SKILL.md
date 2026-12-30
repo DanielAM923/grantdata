@@ -7,6 +7,8 @@ description: Search Azimuth nonprofit intelligence for a research topic or sourc
 
 Read [shared evidence rules](references/evidence-rules.md). Use Azimuth `search` and `fetch` for name/EIN and paper-title discovery. Inspect the chosen result before making claims; clarify plausible identity matches. Use the discovered catalog for actual tool availability.
 
+For annual program-related investments made, call `get_annual_pri_activity` with a period-end year. Check reported recipient, amount, purpose and source wording before attributing a transaction. For private foundation portfolios, start with `get_foundation_investments` for one filer or `search_foundation_investments` for a fund, manager or category. Check `get_foundation_investment_coverage` before interpreting year-wide totals. See [foundation investment guidance](../funder-review/SKILL.md) for annual screens and disclosure limits. If these tools are missing, explain the access gap. Grant history cannot answer a holdings question.
+
 Explain the evidence at the same level the tool supports:
 
 - A warehouse aggregate is an observed funding signal. The organization profile URL identifies the entity but does not validate the aggregate amount. A linked IRS filing is an example for that funder-recipient pair, not proof of the whole aggregate.
