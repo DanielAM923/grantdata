@@ -1,8 +1,8 @@
 # GrantData (alpha)
 
-grantdata.org · renamed from Impact Recon on October 6, 2026; the old GitHub link redirects here.
+[GrantData](https://grantdata.org/) · renamed from Impact Recon on October 6, 2026; the old GitHub link redirects here.
 
-GrantData is an early research tool for nonprofit, funding and research records. It connects to Claude or ChatGPT as a remote MCP server. Results may be incomplete or inaccurate, so check the linked evidence. The tools are read only; saving and graph edits are unavailable. Shared alpha usage limits may interrupt requests.
+GrantData is an early research tool for nonprofit, funding and research records. It connects to Claude, Cursor or ChatGPT as a remote MCP server. Results may be incomplete or inaccurate, so check the linked evidence. The tools are read only; saving and graph edits are unavailable. Shared alpha usage limits may interrupt requests.
 
 ## Connection details
 
@@ -17,6 +17,16 @@ https://mcp.grantdata.org/mcp-claude
 Other clients use `https://mcp.grantdata.org/mcp-public`. Both serve the same read-only tools.
 
 Authentication: **No sign in**. No API key or cloud account is needed.
+
+## Cursor and Grok
+
+Install **GrantData** from the marketplace. The plugin uses the public
+read-only server in [mcp.json](mcp.json). No API key is required.
+Try asking “Which foundations funded Full Circle Communities? Show the
+filing year and a source for each grant.”
+
+The [Cursor manifest](.cursor-plugin/plugin.json) and [license](LICENSE)
+are at the repository root. The Claude package lives separately below.
 
 ## Claude (claude.ai or the Desktop app)
 

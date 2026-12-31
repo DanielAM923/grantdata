@@ -1,0 +1,10 @@
+{
+  "name": "grantdata",
+  "version": "0.5.7",
+  "description": "Research U.S. nonprofits and foundations by name or EIN, compare financials, and trace grants and investments to public IRS Form 990 and 990-PF filings.",
+  "author": { "name": "GrantData", "url": "https://grantdata.org/" },
+  "homepage": "https://grantdata.org/",
+  "repository": "https://github.com/DanielAM923/grantdata",
+  "logo": "assets/logo.png",
+  "keywords": ["nonprofits", "grants", "foundations", "fundraising", "form-990"]
+}

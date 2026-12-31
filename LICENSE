@@ -1,0 +1,12 @@
+GrantData Cursor plugin license
+
+Copyright 2026 Azimuth Analysis LLC. All rights reserved.
+
+Users may install and use the GrantData Cursor plugin to access the
+GrantData service. The Cursor and Grok marketplace operators may host,
+display and distribute the unmodified plugin and its logo as necessary
+to list and deliver the plugin.
+
+This permission covers .cursor-plugin/plugin.json, mcp.json, the plugin
+documentation and assets/logo.png only. It grants no additional rights
+to the Claude plugin, research guides, server code, data or trademarks.
