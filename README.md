@@ -1,8 +1,14 @@
 # GrantData (alpha)
 
-[GrantData](https://grantdata.org/) · renamed from Impact Recon on October 6, 2026; the old GitHub link redirects here.
+[GrantData](https://grantdata.org/) helps you research U.S. nonprofits and foundations, trace past grants and compare financial records using public IRS Form 990 and 990-PF filings. It connects to Claude, Cursor and ChatGPT through a read-only MCP server.
 
-GrantData is an early research tool for nonprofit, funding and research records. It connects to Claude, Cursor or ChatGPT as a remote MCP server. Results may be incomplete or inaccurate, so check the linked evidence. The tools are read only; saving and graph edits are unavailable. Shared alpha usage limits may interrupt requests.
+Check the original filings before relying on a result. Coverage varies by organization and year. Shared usage limits apply during the alpha.
+
+## Explore the data
+
+- [See how a funding search works](https://grantdata.org/#compare) when a nonprofit and its funders use different words for the same work.
+- [Read the research methodology](https://grantdata.org/methodology/) and follow the Road Home at Rush example to see what the evidence supports.
+- [Review the Chicago and Illinois study](https://grantdata.org/methodology/#veteran-study) for a worked example of research on veteran services.
 
 ## Connection details
 
@@ -59,6 +65,8 @@ claude mcp add --transport http --scope user grantdata https://mcp.grantdata.org
 
 ## ChatGPT
 
+[Get started with GrantData in ChatGPT](https://grantdata.org/access/) for setup instructions and sample questions.
+
 If your account offers custom MCP connections: open **Plugins**, select the plus button and **Add custom MCP server**, enter the name and `https://mcp.grantdata.org/mcp-public`, choose authentication **None**, create the plugin, then mention **@GrantData** in a new conversation. If the option is absent, account or workspace permissions may block this route; upgrading is not a verified fix. See [OpenAI's connection instructions](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
 ## First prompt
@@ -81,4 +89,4 @@ For program-related investments made in a year:
 
 `plugins/grantdata/` is a Claude Code plugin: the remote MCP binding and nine research guides as skills. It is generated from the Azimuth Analysis source repository; edits land there and are synced here.
 
-If the connection fails, reply to whoever sent you this link with the error text, the app you used (Claude web, Desktop, Claude Code or ChatGPT) and your plan type. Do not send passwords or API keys.
+If the connection fails, [contact GrantData support](https://grantdata.org/support/) with the error text, the app you used (Claude web, Desktop, Claude Code or ChatGPT) and your plan type. Do not send passwords or API keys.
